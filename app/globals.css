@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html, body { background: #111217; }
+body { color: #DFE5EB; font-family: var(--font-body), system-ui, sans-serif; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid #FF4D4F; outline-offset: 3px; }
+::selection { background: #E10F1B; color: #fff; }
+.h { font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; letter-spacing: -0.005em; line-height: 1.08; }
+/* photos dissolve into the page instead of ending in a hard edge */
+.fade-m { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
+.fade-d { -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 22%, #000 50%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 22%, #000 50%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.cta-img { filter: brightness(.45) saturate(.8); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+/* mobile-first micro interactions */
+.no-sb { scrollbar-width: none; } .no-sb::-webkit-scrollbar { display: none; }
+.lift { transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s, box-shadow .3s; }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -18px rgba(225,15,27,.45); }
+.press { transition: transform .15s ease, background-color .2s, color .2s; }
+.press:active { transform: scale(.95); }
+.wa-pulse { animation: wapulse 2.4s infinite; }
+@keyframes wapulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 70%,100% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } }
+.shine { position: relative; overflow: hidden; }
+.shine::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.28) 50%, transparent 60%); transform: translateX(-120%); transition: transform .7s; }
+.shine:hover::after, .shine:active::after { transform: translateX(120%); }
+.road { background: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 28px, transparent 28px 56px) center/100% 3px no-repeat; }
